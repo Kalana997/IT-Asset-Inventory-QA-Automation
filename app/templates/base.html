@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}IT Asset Inventory{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" data-testid="app-title">IT Asset Inventory <span class="tag">DEMO</span></div>
+    {% if current_user %}
+    <nav class="nav">
+      <a href="{{ url_for('assets') }}" data-testid="nav-assets">Assets</a>
+      <a href="{{ url_for('add_asset') }}" data-testid="nav-add">Add Asset</a>
+      <span class="who" data-testid="current-user">{{ current_name }} ({{ 'Admin' if current_role == 'admin' else 'Inventory User' }})</span>
+      <a href="{{ url_for('logout') }}" class="logout" data-testid="logout">Sign out</a>
+    </nav>
+    {% endif %}
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}" role="alert" data-testid="flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

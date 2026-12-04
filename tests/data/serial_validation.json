@@ -1,0 +1,9 @@
+[
+  {"case": "empty",          "serial": "",                       "error": "Barcode / serial number is required."},
+  {"case": "too_short",      "serial": "CPU1",                   "error": "Serial must be 6-20 characters"},
+  {"case": "too_long",       "serial": "CPU-1234567890123456789", "error": "Serial must be 6-20 characters"},
+  {"case": "special_chars",  "serial": "CPU#10@23",              "error": "Serial must be 6-20 characters"},
+  {"case": "spaces_inside",  "serial": "CPU 100999",             "error": "Serial must be 6-20 characters"},
+  {"case": "duplicate",      "serial": "CPU-100231",             "error": "An asset with serial CPU-100231 already exists."},
+  {"case": "duplicate_lowercase", "serial": "mon-200451",        "error": "An asset with serial MON-200451 already exists."}
+]

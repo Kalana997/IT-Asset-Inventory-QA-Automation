@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in - IT Asset Inventory{% endblock %}
+{% block content %}
+<section class="card login-card">
+  <h1>Sign in</h1>
+  {% if error %}<div class="flash flash-error" role="alert" data-testid="login-error">{{ error }}</div>{% endif %}
+  <form method="post" novalidate>
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" data-testid="username">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" data-testid="password">
+    <button type="submit" class="btn primary" data-testid="login-button">Sign in</button>
+  </form>
+  <p class="hint">Demo users: <code>admin / Admin@123</code> &middot; <code>store / Store@123</code></p>
+</section>
+{% endblock %}

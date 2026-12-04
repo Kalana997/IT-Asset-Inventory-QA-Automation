@@ -1,0 +1,4 @@
+{
+  "admin": {"username": "admin", "password": "Admin@123", "label": "System Admin (Admin)"},
+  "inventory_user": {"username": "store", "password": "Store@123", "label": "Inventory User (Inventory User)"}
+}

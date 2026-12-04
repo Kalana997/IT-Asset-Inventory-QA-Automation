@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add' if mode == 'add' else 'Edit' }} Asset - IT Asset Inventory{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <h1 data-testid="form-title">{{ 'Add Asset' if mode == 'add' else 'Edit Asset' }}</h1>
+  <p class="hint">Scan the barcode / QR code with a USB scanner, or type the serial number.</p>
+  <form method="post" novalidate data-testid="asset-form">
+    <label for="serial">Barcode / Serial number *</label>
+    <input id="serial" name="serial" value="{{ form.get('serial', '') }}" autofocus data-testid="serial">
+    {% if errors.serial %}<div class="field-error" data-testid="error-serial">{{ errors.serial }}</div>{% endif %}
+
+    <div class="row">
+      <div>
+        <label for="asset_type">Type *</label>
+        <select id="asset_type" name="asset_type" data-testid="asset-type">
+          <option value="">-- Select --</option>
+          {% for t in types %}<option {% if form.get('asset_type') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+        {% if errors.asset_type %}<div class="field-error" data-testid="error-asset_type">{{ errors.asset_type }}</div>{% endif %}
+      </div>
+      <div>
+        <label for="brand">Brand *</label>
+        <input id="brand" name="brand" value="{{ form.get('brand', '') }}" data-testid="brand">
+        {% if errors.brand %}<div class="field-error" data-testid="error-brand">{{ errors.brand }}</div>{% endif %}
+      </div>
+    </div>
+
+    <label for="model">Model</label>
+    <input id="model" name="model" value="{{ form.get('model', '') or '' }}" data-testid="model">
+
+    <div class="row">
+      <div>
+        <label for="location">Location *</label>
+        <select id="location" name="location" data-testid="location">
+          <option value="">-- Select --</option>
+          {% for l in locations %}<option {% if form.get('location') == l %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+        {% if errors.location %}<div class="field-error" data-testid="error-location">{{ errors.location }}</div>{% endif %}
+      </div>
+      <div>
+        <label for="status">Status *</label>
+        <select id="status" name="status" data-testid="status">
+          <option value="">-- Select --</option>
+          {% for s in statuses %}<option {% if form.get('status') == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        {% if errors.status %}<div class="field-error" data-testid="error-status">{{ errors.status }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="{{ url_for('assets') }}" class="btn" data-testid="cancel-button">Cancel</a>
+      <button type="submit" class="btn primary" data-testid="save-button">{{ 'Save Asset' if mode == 'add' else 'Update Asset' }}</button>
+    </div>
+  </form>
+</section>
+<script>
+  // USB barcode scanners type the code and then press Enter.
+  // Enter in the serial field must NOT submit the form; it moves to the next field.
+  document.getElementById('serial').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      e.target.value = e.target.value.trim().toUpperCase();
+      document.getElementById('asset_type').focus();
+    }
+  });
+</script>
+{% endblock %}

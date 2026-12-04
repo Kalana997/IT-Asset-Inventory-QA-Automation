@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Assets - IT Asset Inventory{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Assets</h1>
+  <a href="{{ url_for('add_asset') }}" class="btn primary" data-testid="add-asset-button">+ Add Asset</a>
+</div>
+
+<form method="get" class="filters" data-testid="filter-form">
+  <input name="q" value="{{ q }}" placeholder="Search serial, brand or model" data-testid="search-input">
+  <select name="type" data-testid="type-filter">
+    <option value="">All types</option>
+    {% for t in types %}<option value="{{ t }}" {% if t == asset_type %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select>
+  <button type="submit" class="btn" data-testid="search-button">Search</button>
+</form>
+
+<p class="count" data-testid="result-count">{{ assets|length }} asset{{ '' if assets|length == 1 else 's' }} found</p>
+
+<div class="table-wrap">
+<table data-testid="asset-table">
+  <thead>
+    <tr><th>Serial / Barcode</th><th>Type</th><th>Brand</th><th>Model</th><th>Location</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+  {% for a in assets %}
+    <tr data-testid="asset-row" data-serial="{{ a.serial }}">
+      <td data-testid="cell-serial">{{ a.serial }}</td>
+      <td data-testid="cell-type">{{ a.asset_type }}</td>
+      <td data-testid="cell-brand">{{ a.brand }}</td>
+      <td>{{ a.model }}</td>
+      <td data-testid="cell-location">{{ a.location }}</td>
+      <td><span class="status status-{{ a.status|lower|replace(' ', '-') }}" data-testid="cell-status">{{ a.status }}</span></td>
+      <td class="actions">
+        <a href="{{ url_for('edit_asset', asset_id=a.id) }}" class="btn small" data-testid="edit-button">Edit</a>
+        {% if current_role == 'admin' %}
+        <form method="post" action="{{ url_for('delete_asset', asset_id=a.id) }}">
+          <button type="submit" class="btn small danger" data-testid="delete-button">Delete</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="empty" data-testid="empty-state">No assets match your search.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
